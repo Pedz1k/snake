@@ -1,7 +1,7 @@
 # Змейка-автопилот (PWA)
 
-**Игра онлайн:** https://pedz1k.github.io/snake-widget/  
-**Репозиторий:** https://github.com/Pedz1k/snake-widget
+**Игра онлайн:** https://pedz1k.github.io/snake-autopilot/  
+**Репозиторий:** https://github.com/Pedz1k/snake-autopilot
 
 Змейка сама ползает по прямоугольному полю 14×12 (168 клеток), ест
 светящиеся кубики разных цветов и растёт, пока не заполнит всё поле до
@@ -192,7 +192,7 @@ python -m http.server 8080
 
 ### GitHub Pages
 
-Игра уже опубликована: https://pedz1k.github.io/snake-widget/  
+Игра уже опубликована: https://pedz1k.github.io/snake-autopilot/  
 Чтобы обновить её после правок, достаточно запушить изменения в ветку `main`:
 
 ```bash
