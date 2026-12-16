@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Змейка</title>
+  <meta name="description" content="Новогодняя змейка: 3 скрипта-автопилота или ручная игра, светящиеся кубики, гирлянда, снег, очки, рекорды и ретро-звуки.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Змейка">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-startup-image" href="icons/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="icons/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <div class="a2hs" id="a2hs" hidden>
+    <span>📲 Установи игру: <b>Поделиться</b> → <b>На экран «Домой»</b></span>
+    <button type="button" id="btnA2hs" aria-label="Скрыть подсказку">×</button>
+  </div>
+
+  <main class="app">
+    <div class="garland" aria-hidden="true">
+      <svg viewBox="0 0 400 28" role="presentation">
+        <path class="garland__wire" d="M0 6 Q 66.7 38 133.3 6 Q 200 38 266.7 6 Q 333.3 38 400 6"/>
+        <circle class="bulb" style="--c:#ff4d5e;--d:0s" cx="13.3" cy="11.8" r="3.4"/>
+        <circle class="bulb" style="--c:#ffd54a;--d:.25s" cx="40" cy="19.4" r="3.4"/>
+        <circle class="bulb" style="--c:#8ef26a;--d:.5s" cx="66.7" cy="22" r="3.4"/>
+        <circle class="bulb" style="--c:#6ee7ff;--d:.75s" cx="93.3" cy="19.4" r="3.4"/>
+        <circle class="bulb" style="--c:#ff7ab6;--d:1s" cx="120" cy="11.8" r="3.4"/>
+        <circle class="bulb" style="--c:#c4b5fd;--d:.15s" cx="146.6" cy="11.8" r="3.4"/>
+        <circle class="bulb" style="--c:#ffa94d;--d:.4s" cx="173.3" cy="19.4" r="3.4"/>
+        <circle class="bulb" style="--c:#ff4d5e;--d:.65s" cx="200" cy="22" r="3.4"/>
+        <circle class="bulb" style="--c:#ffd54a;--d:.9s" cx="226.7" cy="19.4" r="3.4"/>
+        <circle class="bulb" style="--c:#8ef26a;--d:1.15s" cx="253.4" cy="11.8" r="3.4"/>
+        <circle class="bulb" style="--c:#6ee7ff;--d:.3s" cx="280" cy="11.8" r="3.4"/>
+        <circle class="bulb" style="--c:#ff7ab6;--d:.55s" cx="306.7" cy="19.4" r="3.4"/>
+        <circle class="bulb" style="--c:#fff1b8;--d:.8s" cx="333.3" cy="22" r="3.4"/>
+        <circle class="bulb" style="--c:#ffa94d;--d:1.05s" cx="360" cy="19.4" r="3.4"/>
+        <circle class="bulb" style="--c:#c4b5fd;--d:.2s" cx="386.7" cy="11.8" r="3.4"/>
+      </svg>
+    </div>
+
+    <header class="hud">
+      <div class="mode">
+        <span class="mode__dot" id="modeDot"></span>
+        <div class="mode__text">
+          <strong id="modeName">Жадина</strong>
+          <span id="modeHint">летит к кубику напролом</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="score">0</b><i>очки</i></div>
+        <div class="stat"><b id="length">3</b><i>длина</i></div>
+        <div class="stat"><b id="best">0</b><i>рекорд</i></div>
+      </div>
+    </header>
+
+    <div class="dots" id="dots" aria-hidden="true"></div>
+
+    <div class="topline">
+      <div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+      <button class="sound-btn" id="btnWake" type="button" aria-label="Не гасить экран" title="Не гасить экран">🌙</button>
+      <button class="sound-btn" id="btnSound" type="button" aria-label="Звук">🔊</button>
+    </div>
+
+    <section class="board" id="board">
+      <div class="stage">
+        <canvas id="game" aria-label="Поле змейки"></canvas>
+        <div class="start-tip" id="startTip">Свайп или стрелки — старт</div>
+        <div class="toast" id="toast"></div>
+        <div class="result" id="result" role="status" hidden>
+          <div class="result__title" id="resultTitle"></div>
+          <div class="result__rows" id="resultRows"></div>
+          <div class="result__note" id="resultNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <button class="btn btn--icon" id="btnSpeed" type="button">×1</button>
+      <button class="btn" id="btnPause" type="button">Пауза</button>
+      <button class="btn" id="btnScript" type="button">Скрипт →</button>
+      <button class="btn btn--mode" id="btnMode" type="button">Играть</button>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
