@@ -1,4 +1,4 @@
-const CACHE = 'snake-v10';
+const CACHE = 'snake-v11';
 
 const ASSETS = [
   './',

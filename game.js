@@ -651,7 +651,8 @@
       '<div class="result__row"><span>Время</span><b>' + fmtTime(st.elapsed) + '</b></div>' +
       '<div class="result__row"><span>Очки</span><b>' + st.score + '</b></div>' +
       '<div class="result__row"><span>Длина</span><b>' + st.snake.length + ' / ' + CELLS + '</b></div>';
-    ui.resultNote.textContent = st.newRecord ? '🏆 Новый рекорд!' : 'Нажми, чтобы продолжить';
+    const nextHint = manual ? 'Нажми, чтобы продолжить' : 'Следующий скрипт…';
+    ui.resultNote.textContent = st.newRecord ? '🏆 Новый рекорд! · ' + nextHint : nextHint;
     ui.resultNote.classList.toggle('is-record', !!st.newRecord);
     ui.result.hidden = false;
   }
@@ -1644,10 +1645,13 @@
   updateSoundUi();
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state.status === 'run') {
+    if (state && document.hidden && state.status === 'run') {
       state.status = 'pause';
-      ui.btnPause.textContent = 'Продолжить';
-      ui.btnPause.classList.add('is-on');
+      if (state.toastUntil) {
+        state.toastUntil = 0;
+        hideToast();
+      }
+      updateModeUi();
     }
     if (document.hidden) wake.release();
     else wake.acquire();
